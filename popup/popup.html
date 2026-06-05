@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Video Volume Booster</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="rack-unit">
+      <div class="chassis">
+        <span class="screw screw-tl" aria-hidden="true"></span>
+        <span class="screw screw-tr" aria-hidden="true"></span>
+        <span class="screw screw-bl" aria-hidden="true"></span>
+        <span class="screw screw-br" aria-hidden="true"></span>
+
+        <div class="faceplate">
+          <header class="brand-strip">
+            <div class="brand-block">
+              <span class="brand">BOOST</span>
+              <span class="model">VB-1000</span>
+            </div>
+            <div class="vu-strip" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </header>
+
+          <p class="tape-counter" id="videoCount">00 SRC</p>
+
+          <div class="knob-section" id="knobSection">
+            <span class="panel-label">GAIN</span>
+            <div class="encoder-assembly" id="grinderKnob">
+              <div class="encoder-well">
+                <div class="encoder-ring" id="lockRing"></div>
+                <div class="encoder-knob" id="grinderTop">
+                  <div class="knob-cap">
+                    <span class="knob-indicator"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lcd-display">
+              <span class="lcd-tag">dB×</span>
+              <span class="lcd-value" id="boostValue">0001.0</span>
+            </div>
+            <p class="panel-hint" id="knobHint">HOLD · DRAG ↑↓</p>
+          </div>
+
+          <button type="button" id="activateBtn" class="transport-btn">
+            <span class="btn-led" aria-hidden="true"></span>
+            <span class="btn-text">BOOST</span>
+          </button>
+
+          <div class="status-bar">
+            <span class="status-led" id="statusLed" aria-hidden="true"></span>
+            <span class="status-text" id="status">STBY</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

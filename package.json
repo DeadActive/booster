@@ -1,0 +1,9 @@
+{
+  "name": "video-volume-booster",
+  "version": "1.0.0",
+  "description": "Chrome extension to boost video volume beyond browser limits",
+  "private": true,
+  "scripts": {
+    "pack": "zip -r video-volume-booster.zip manifest.json content popup icons -x '*.DS_Store'"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Video Volume Booster",
+  "version": "1.0.0",
+  "description": "Boost volume on video elements beyond browser limits using Web Audio API",
+  "permissions": ["activeTab"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Video Volume Booster"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/volume-booster.js", "content/content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
