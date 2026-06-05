@@ -8,23 +8,41 @@ function createVolumeBooster(videoElement) {
   const audioCtx = new AudioContext();
 
   const source = audioCtx.createMediaElementSource(videoElement);
+  const dryGain = audioCtx.createGain();
   const gainNode = audioCtx.createGain();
+  let tapCallback = null;
 
-  source.connect(gainNode);
+  const tapProcessor = audioCtx.createScriptProcessor(4096, 2, 2);
+  tapProcessor.onaudioprocess = (event) => {
+    const input = event.inputBuffer;
+    const output = event.outputBuffer;
+    for (let ch = 0; ch < output.numberOfChannels; ch++) {
+      output.getChannelData(ch).set(input.getChannelData(ch));
+    }
+    if (tapCallback) tapCallback(input);
+  };
+
+  source.connect(tapProcessor);
+  tapProcessor.connect(dryGain);
+  dryGain.connect(gainNode);
   gainNode.connect(audioCtx.destination);
 
   return {
-    /**
-     * Sets the volume multiplier.
-     * @param {number} multiplier - 1.0 is normal, 2.0 is double, etc.
-     */
     setVolume: (multiplier) => {
       if (audioCtx.state === 'suspended') {
         audioCtx.resume();
       }
       gainNode.gain.value = multiplier;
     },
+    setDryMuted: (muted) => {
+      dryGain.gain.value = muted ? 0 : 1;
+    },
+    setAudioTap: (fn) => {
+      tapCallback = fn;
+    },
     audioCtx,
     gainNode,
+    dryGain,
+    source,
   };
 }

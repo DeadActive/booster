@@ -2,6 +2,13 @@
   const videoStore = new Map();
   let isActive = false;
   let currentBoost = 1;
+  let repeatParams = {
+    bpm: 120,
+    divisionIndex: 4,
+    speed: 1,
+    holdBuffer: false,
+  };
+  let repeatActive = false;
 
   function getAllVideos() {
     return Array.from(document.querySelectorAll('video'));
@@ -12,8 +19,11 @@
 
     try {
       const booster = createVolumeBooster(video);
+      const repeater = createBeatRepeater(booster);
       booster.setVolume(isActive ? currentBoost : 1);
-      videoStore.set(video, booster);
+      repeater.setParams(repeatParams);
+      repeater.setActive(repeatActive);
+      videoStore.set(video, { booster, repeater });
     } catch (err) {
       console.warn('[Video Booster] Could not attach to video:', err);
     }
@@ -25,11 +35,23 @@
     return videos;
   }
 
+  function forEachRepeater(fn) {
+    videoStore.forEach(({ repeater }) => fn(repeater));
+  }
+
   function applyBoost(boost) {
     currentBoost = boost;
-    videoStore.forEach((booster) => {
+    videoStore.forEach(({ booster }) => {
       booster.setVolume(isActive ? currentBoost : 1);
     });
+  }
+
+  function applyRepeatParams() {
+    forEachRepeater((repeater) => repeater.setParams(repeatParams));
+  }
+
+  function applyRepeatActive() {
+    forEachRepeater((repeater) => repeater.setActive(repeatActive));
   }
 
   function activate(boost) {
@@ -52,11 +74,23 @@
     }
   }
 
+  function setRepeatParams(params) {
+    repeatParams = { ...repeatParams, ...params };
+    scanAndStoreVideos();
+    applyRepeatParams();
+  }
+
+  function triggerRepeat(active) {
+    repeatActive = active;
+    scanAndStoreVideos();
+    applyRepeatActive();
+  }
+
   const observer = new MutationObserver(() => {
-    if (isActive) {
-      scanAndStoreVideos();
-      applyBoost(currentBoost);
-    }
+    scanAndStoreVideos();
+    if (isActive) applyBoost(currentBoost);
+    applyRepeatParams();
+    applyRepeatActive();
   });
 
   observer.observe(document.documentElement, {
@@ -74,6 +108,10 @@
           boostedCount: videoStore.size,
           isActive,
           boost: currentBoost,
+          repeat: {
+            active: repeatActive,
+            ...repeatParams,
+          },
         });
         break;
       case 'ACTIVATE':
@@ -86,6 +124,14 @@
         break;
       case 'SET_BOOST':
         setBoost(message.boost);
+        sendResponse({ success: true });
+        break;
+      case 'SET_REPEAT_PARAMS':
+        setRepeatParams(message.params);
+        sendResponse({ success: true });
+        break;
+      case 'TRIGGER_REPEAT':
+        triggerRepeat(message.active);
         sendResponse({ success: true });
         break;
       default:

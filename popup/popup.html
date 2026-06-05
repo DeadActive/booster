@@ -43,7 +43,62 @@
               <span class="lcd-tag">dB×</span>
               <span class="lcd-value" id="boostValue">0001.0</span>
             </div>
-            <p class="panel-hint" id="knobHint">HOLD · DRAG ↑↓</p>
+            <p class="panel-hint" id="knobHint">DRAG ↑↓ · DBL-CLK TYPE</p>
+          </div>
+
+          <div class="repeat-section">
+            <span class="panel-label">BEAT REPEAT</span>
+            <div class="knob-row">
+              <div class="mini-knob" data-encoder="bpm">
+                <span class="mini-label">BPM</span>
+                <div class="encoder-assembly mini">
+                  <div class="encoder-well">
+                    <div class="encoder-knob mini-knob-cap">
+                      <div class="knob-cap">
+                        <span class="knob-indicator"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <span class="mini-value" data-value="bpm">120</span>
+              </div>
+              <div class="mini-knob" data-encoder="div">
+                <span class="mini-label">DIV</span>
+                <div class="encoder-assembly mini">
+                  <div class="encoder-well">
+                    <div class="encoder-knob mini-knob-cap">
+                      <div class="knob-cap">
+                        <span class="knob-indicator"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <span class="mini-value" data-value="div">1/16</span>
+              </div>
+              <div class="mini-knob" data-encoder="spd">
+                <span class="mini-label">SPD</span>
+                <div class="encoder-assembly mini">
+                  <div class="encoder-well">
+                    <div class="encoder-knob mini-knob-cap">
+                      <div class="knob-cap">
+                        <span class="knob-indicator"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <span class="mini-value" data-value="spd">1.0×</span>
+              </div>
+            </div>
+            <div class="repeat-controls">
+              <button type="button" id="holdBtn" class="hold-btn">
+                <span class="hold-led" aria-hidden="true"></span>
+                <span class="hold-text">HOLD</span>
+              </button>
+              <button type="button" id="repeatBtn" class="transport-btn repeat-btn">
+                <span class="btn-led" aria-hidden="true"></span>
+                <span class="btn-text">REPEAT</span>
+              </button>
+            </div>
           </div>
 
           <button type="button" id="activateBtn" class="transport-btn">
